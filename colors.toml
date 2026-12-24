@@ -33,3 +33,5 @@ bright_magenta = "#e4b5e6"
 # Window borders
 hyprland_active_border   = "rgba(ffffff99)"
 hyprland_inactive_border = "rgba(595959aa)"
+
+background_opacity = "0.6"

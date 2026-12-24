@@ -114,3 +114,6 @@ selected-border         = "#595959"
 selected-border-alpha   = 0.67
 unselected-border       = "#595959"
 unselected-border-alpha = 0.67
+
+[flea]
+background-alpha = 0.6
