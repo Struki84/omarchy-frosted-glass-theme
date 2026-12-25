@@ -60,7 +60,7 @@ opacity_pattern() {
 
 opacity_lines() {
   case "$1" in
-    alacritty) printf '[window]\nopacity = %s\n' "$OPACITY" ;;
+    alacritty) printf '[window]\nopacity = %s\n[colors]\ntransparent_background_colors = true\n' "$OPACITY" ;;
     foot) printf '[colors-dark]\nalpha=%s\nalpha-mode=matching\n' "$OPACITY" ;;
     ghostty) printf 'background-opacity = %s\ngtk-custom-css = %s\n' "$OPACITY" "$OMARCHY_PATH/default/gtk/glass.css" ;;
     kitty) printf 'background_opacity %s\n' "$OPACITY" ;;
