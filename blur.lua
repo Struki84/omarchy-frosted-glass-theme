@@ -28,7 +28,7 @@ hl.config({
 	decoration = {
 		blur = {
 			enabled = true,
-			size = 2,
+			size = 5,
 			passes = 3,
 			special = true,
 			brightness = 0.70,
