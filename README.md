@@ -2,7 +2,7 @@
 
 A black frosted glass theme: see-through black at 0.6 with blur behind it, across the Omarchy shell, terminals, browsers and [Flea](https://github.com/thisisgm/flea). Text stays solid everywhere except in browsers.
 
-Made for Omarchy 4.6 and newer.
+Made for Omarchy 4.6.2 and newer.
 
 ## Install
 
@@ -23,16 +23,19 @@ bash ~/.config/omarchy/themes/frosted-glass/setup.sh
 1. Installs the theme with `omarchy theme install`, if it's missing.
 2. Makes the background of every installed terminal follow the theme's opacity: Alacritty, foot, Ghostty and Kitty. It adds templates to `~/.config/omarchy/themed/` and doesn't touch your terminal configs.
 3. Adds one line to `~/.config/hypr/hyprland.lua` that loads `blur.lua`.
-4. Sets Bar Background to Opaque, so the bar shows the theme's glass, and Window Opacity to Transparent, because Glassy fades every window, text included.
-5. Asks whether to install Flea and make it your file manager. Omarchy's own Files can't have a see-through background.
+4. Installs two shell plugins: the [floating bar](https://github.com/Struki84/omarchy-frosted-glass-floating.bar), with a gap around it and rounded corners, and the [OSD](https://github.com/Struki84/omarchy-frosted-glass.osd), because Omarchy's own volume popup is always almost solid black.
+5. Sets Bar Background to Opaque, so the bar shows the theme's glass, and Window Opacity to Transparent, because Glassy fades every window, text included.
+6. Asks whether to install Flea and make it your file manager. Omarchy's own Files can't have a see-through background.
 
 | Option | Effect |
 |---|---|
 | `--flea` | Set up Flea without asking |
 | `--no-flea` | Leave the file manager alone |
+| `--catppuccin` | Use the [Catppuccin variant](https://github.com/Struki84/omarchy-frosted-glass-catppuccin-theme): the same glass, with Catppuccin in the terminal |
+| `--opacity 0.7` | Only change the opacity, see below |
 | `--undo` | Take out everything above and restore your previous settings |
 
-Blur and transparency are only active while this theme is on. The bar and window settings and Flea stay when you switch themes.
+Blur and transparency are only active while this theme is on. The plugins, the bar and window settings, and Flea stay when you switch themes, and the plugins take the new theme's colors.
 
 > **About `blur.lua`:** Omarchy ignores Lua in themes installed from git, because it runs as code. Step 3 opts you in to this one file, including future changes that come with theme updates. Messages saying `blur.lua` was ignored are expected.
 
@@ -54,14 +57,16 @@ Blur and transparency are only active while this theme is on. The bar and window
 
    | Terminal | File | Setting |
    |---|---|---|
-   | Alacritty | `~/.config/alacritty/alacritty.toml` | `opacity = 0.6` under the existing `[window]` |
-   | foot | `~/.config/foot/foot.ini` | `alpha=0.6` and `alpha-mode=matching` under `[colors-dark]` |
-   | Ghostty | `~/.config/ghostty/config` | `background-opacity = 0.6` and `gtk-custom-css = /usr/share/omarchy/default/gtk/glass.css` |
+   | Alacritty | `~/.config/alacritty/alacritty.toml` | `opacity = 0.6` under the existing `[window]`, and `transparent_background_colors = true` under `[colors]` |
+   | foot | `~/.config/foot/foot.ini` | `alpha=0.6` and `alpha-mode=all` under `[colors-dark]` |
+   | Ghostty | `~/.config/ghostty/config` | `background-opacity = 0.6`, `background-opacity-cells = true` and `gtk-custom-css = /usr/share/omarchy/default/gtk/glass.css` |
    | Kitty | `~/.config/kitty/kitty.conf` | `background_opacity 0.6` |
 
-4. Set the bar and windows:
+4. Install the plugins and set the bar and windows:
 
    ```bash
+   omarchy plugin add https://github.com/Struki84/omarchy-frosted-glass-floating.bar --enable
+   omarchy plugin add https://github.com/Struki84/omarchy-frosted-glass.osd --enable
    omarchy bar background opaque
    omarchy hyprland window transparency transparent
    ```
@@ -79,12 +84,21 @@ Blur and transparency are only active while this theme is on. The bar and window
    omarchy theme set frosted-glass
    ```
 
+## Change the opacity
+
+One command changes the shell, terminals, browsers and Flea together, from `0` (clear) to `1` (solid):
+
+```bash
+bash ~/.config/omarchy/themes/frosted-glass/setup.sh --opacity 0.7
+```
+
+It keeps your value when the theme updates. `--opacity default` goes back to the theme's own.
+
 ## Change the look
 
 | What | Where |
 |---|---|
-| Terminal and browser opacity | `background_opacity` in `colors.toml` |
-| Shell and Flea opacity | the `background-alpha` values in `shell.toml` |
+| Gap and corners of the bar | `floatGap` and `cornerRadius` under `bar` in `~/.config/omarchy/shell.json` |
 | Browser only, for clearer pages | `browser_opacity` in `blur.lua` |
 | Blur strength | `size` and `passes` in `blur.lua` |
 
@@ -95,7 +109,8 @@ Your own wallpapers go in `~/.config/omarchy/backgrounds/frosted-glass/`.
 ## Good to know
 
 - **Browsers fade as a whole**, text included, because they can't make only their background see-through. Fullscreen and picture-in-picture video stay solid.
-- **The volume popup stays almost solid black.** Its background is fixed in Omarchy.
+- **Kitty keeps colored backgrounds solid**, such as the status bar in tmux. The other terminals make them see-through too.
+- **After an Omarchy update**, run `omarchy plugin update` if the bar or volume popup misbehaves.
 - **After an Omarchy update that changes terminal colors**, run `setup.sh` again to refresh the terminal templates.
 
 ## Remove
