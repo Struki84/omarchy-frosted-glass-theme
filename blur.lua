@@ -1,4 +1,4 @@
--- Frosted Glass blur for Hyprland. Active only while the Frosted Glass theme is on.
+-- Frosted Glass blur, gaps, borders and corners for Hyprland. Active only while the Frosted Glass theme is on.
 --
 -- Loaded by one line at the end of ~/.config/hypr/hyprland.lua, which setup.sh adds:
 --   pcall(dofile, os.getenv("HOME") .. "/.config/omarchy/themes/frosted-glass/blur.lua")
@@ -38,10 +38,41 @@ hl.config({
 	},
 })
 
+-- Gaps, border width and corners, only where you still have Omarchy's defaults.
+-- Your own settings and the gap and corner toggles in Omarchy's menu win.
+local function toggled(name)
+	local state = os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")
+	local file = io.open(state .. "/omarchy/toggles/hypr/" .. name .. ".lua", "r")
+	if file then
+		file:close()
+	end
+	return file ~= nil
+end
+
+local function theme_value(key, omarchy_default, value)
+	local current = hl.get_config(key)
+	if type(current) == "table" then
+		current = current.top
+	end
+	return current == omarchy_default and value or nil
+end
+
+hl.config({
+	general = {
+		gaps_in = theme_value("general.gaps_in", 5, 2),
+		gaps_out = theme_value("general.gaps_out", 10, 4),
+		border_size = theme_value("general.border_size", 2, 1),
+	},
+})
+
+if not toggled("corners-sharp") and not toggled("window-no-gaps") then
+	hl.config({ decoration = { rounding = theme_value("decoration.rounding", 0, 4) } })
+end
+
 -- Omarchy shell: bar, menu, panels, notifications, OSD, dialogs.
 hl.layer_rule({
 	match = {
-		namespace = "^(omarchy-bar|omarchy-menu|omarchy-notifications|omarchy-osd|omarchy-keyboard-panel|omarchy-emojis|omarchy-clipboard|omarchy-polkit|omarchy-image-selector|omarchy-reminders|omarchy-network-qr|omarchy-fingerprint|omarchy-dock-apps)$",
+		namespace = "^(omarchy-bar|omarchy-menu|omarchy-notifications|omarchy-osd|omarchy-keyboard-panel|omarchy-emojis|omarchy-clipboard|omarchy-polkit|omarchy-image-selector|omarchy-reminders|omarchy-network-qr|omarchy-fingerprint|omarchy-dock-apps|omarchy-ask)$",
 	},
 	blur = true,
 	blur_popups = true,

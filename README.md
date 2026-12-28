@@ -98,6 +98,7 @@ It keeps your value when the theme updates. `--opacity default` goes back to the
 
 | What | Where |
 |---|---|
+| Window gaps, border width and corners | `blur.lua` has the theme's values. Your own in `~/.config/hypr/looknfeel.lua` win over them |
 | Gap and corners of the bar | `floatGap` and `cornerRadius` under `bar` in `~/.config/omarchy/shell.json` |
 | Browser only, for clearer pages | `browser_opacity` in `blur.lua` |
 | Blur strength | `size` and `passes` in `blur.lua` |
