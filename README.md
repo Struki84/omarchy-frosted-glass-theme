@@ -23,7 +23,7 @@ bash ~/.config/omarchy/themes/frosted-glass/setup.sh
 1. Installs the theme with `omarchy theme install`, if it's missing.
 2. Makes the background of every installed terminal follow the theme's opacity: Alacritty, foot, Ghostty and Kitty. It adds templates to `~/.config/omarchy/themed/` and doesn't touch your terminal configs.
 3. Adds one line to `~/.config/hypr/hyprland.lua` that loads `blur.lua`.
-4. Installs two shell plugins: the [floating bar](https://github.com/Struki84/omarchy-frosted-glass-floating.bar), with a gap around it and rounded corners, and the [OSD](https://github.com/Struki84/omarchy-frosted-glass.osd), because Omarchy's own volume popup is always almost solid black.
+4. Installs three shell plugins: the [floating bar](https://github.com/Struki84/omarchy-frosted-glass-floating.bar), with a gap around it and rounded corners, the [OSD](https://github.com/Struki84/omarchy-frosted-glass.osd), because Omarchy's own volume popup is always almost solid black, and the [menu](https://github.com/Struki84/omarchy-frosted-glass.menu), without the dark strips at its edges while you scroll.
 5. Sets Bar Background to Opaque, so the bar shows the theme's glass, and Window Opacity to Transparent, because Glassy fades every window, text included.
 6. Asks whether to install Flea and make it your file manager. Omarchy's own Files can't have a see-through background.
 
@@ -67,6 +67,7 @@ Blur and transparency are only active while this theme is on. The plugins, the b
    ```bash
    omarchy plugin add https://github.com/Struki84/omarchy-frosted-glass-floating.bar --enable
    omarchy plugin add https://github.com/Struki84/omarchy-frosted-glass.osd --enable
+   omarchy plugin add https://github.com/Struki84/omarchy-frosted-glass.menu --enable
    omarchy bar background opaque
    omarchy hyprland window transparency transparent
    ```

@@ -20,6 +20,7 @@ VARIANT="frosted-glass-catppuccin"
 VARIANT_REPO="https://github.com/Struki84/omarchy-frosted-glass-catppuccin-theme"
 BAR="omarchy-frosted-glass-floating.bar"
 OSD="omarchy-frosted-glass.osd"
+MENU="omarchy-frosted-glass.menu"
 PLUGINS="$HOME/.config/omarchy/plugins"
 CURRENT_THEME="$HOME/.local/state/omarchy/current/theme.name"
 TEMPLATES="$HOME/.config/omarchy/themed"
@@ -284,11 +285,12 @@ setup_plugins() {
 
   setup_plugin "$BAR"
   setup_plugin "$OSD"
+  setup_plugin "$MENU"
 }
 
 undo_plugins() {
   local id
-  for id in "$BAR" "$OSD"; do
+  for id in "$BAR" "$OSD" "$MENU"; do
     if [[ -f $STATE/plugin-$id && -d $PLUGINS/$id ]]; then
       omarchy plugin remove "$id" --yes >/dev/null || warn "could not remove $id, run: omarchy plugin remove $id"
     fi
