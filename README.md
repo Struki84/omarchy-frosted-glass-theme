@@ -4,6 +4,10 @@ A black frosted glass theme: see-through black at 0.6 with blur behind it, acros
 
 Made for Omarchy 4.6.2 and newer.
 
+![Neovim, btop, a terminal and Flea in Frosted Glass](preview.png)
+
+![The app launcher in Frosted Glass](preview-1.png)
+
 ## Install
 
 ```bash
